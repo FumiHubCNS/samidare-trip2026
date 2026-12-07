@@ -9,15 +9,15 @@ dependencies = [
     "marimo>=0.17.6",
 ]
 
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [dependency-groups]
 dev = [
     "python-lsp-server[all]",
 ]
 
 [tool.uv.sources]
-samidare-lib = {
-    git = "https://github.com/FumiHubCNS/samidare-lib.git"
-}
+samidare-lib = { git = "https://github.com/FumiHubCNS/samidare-lib.git" }
 
-[tool.marimo.runtime]
-output_max_bytes = 100_000_000

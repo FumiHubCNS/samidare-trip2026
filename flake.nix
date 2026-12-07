@@ -1,5 +1,5 @@
 {
-  description = "TRIP 2026 exp analysis environment";
+  description = "TRIP 2026 SAMIDARE analysis environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -23,28 +23,19 @@
             pkgs.uv
             pkgs.git
             jdk
+
+            pkgs.stdenv.cc.cc.lib
           ];
 
           env = {
             JAVA_HOME = "${jdk}";
             UV_PYTHON = "${python}/bin/python";
             UV_PYTHON_DOWNLOADS = "never";
+
+            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
+              pkgs.stdenv.cc.cc.lib
+            ];
           };
-
-          shellHook = ''
-            echo "TRIP 2026 analysis environment"
-            echo "Python: $(python --version)"
-            echo "uv:     $(uv --version)"
-            echo "Java:   $(java -version 2>&1 | head -n 1)"
-
-            if [ -d ".venv" ]; then
-              source .venv/bin/activate
-            else
-              echo ""
-              echo "No .venv found."
-              echo "Run: uv sync"
-            fi
-          '';
         };
       });
 }
